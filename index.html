@@ -97,12 +97,22 @@ a{color:inherit;text-decoration:none}
 header{padding:22px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
 .logo{font-family:Arial Black,Arial,sans-serif;letter-spacing:.35em;font-size:1.1rem}
 .logo span{color:var(--accent)}
-nav a{margin-left:22px;font-family:Arial,sans-serif;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:flex-end}nav a{padding:10px 2px;font-family:Arial,sans-serif;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 nav a:hover{color:var(--text)}
-.hero{padding:90px 0 70px;text-align:center}
+.hero{padding:64px 0 56px;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;text-align:left}
+.hero-copy{min-width:0}
+.hero-media{border:1px solid var(--line);background:var(--panel);padding:14px}
+.hero-media img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#1d1d1d}
+.hero-media figcaption{font-family:Arial,sans-serif;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-top:12px;text-align:center}
+.hero-note{font-family:Arial,sans-serif;font-size:.9rem;color:var(--muted);margin-top:16px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.card{transition:transform .18s ease,border-color .18s ease}
+.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+@media (max-width:760px){header{align-items:flex-start;gap:14px}.hero{grid-template-columns:1fr;padding:42px 0 44px;text-align:center}.hero p{margin-inline:auto}.cta.ghost{margin-left:0}.hero-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
 .hero .kicker{font-family:Arial,sans-serif;letter-spacing:.4em;text-transform:uppercase;color:var(--accent);font-size:.8rem}
 .hero h1{font-family:Arial Black,Arial,sans-serif;font-size:clamp(3rem,11vw,7rem);letter-spacing:.08em;line-height:1;margin:18px 0}
-.hero p{max-width:640px;margin:0 auto;color:var(--muted);font-size:1.15rem}
+.hero p{max-width:640px;color:var(--muted);font-size:1.15rem}
 .cta{display:inline-block;margin-top:34px;background:var(--accent);color:#0a0a0a;font-family:Arial,sans-serif;font-weight:bold;letter-spacing:.12em;text-transform:uppercase;padding:16px 34px}
 .cta.ghost{background:transparent;color:var(--text);border:1px solid var(--line);margin-left:12px}
 section{padding:64px 0;border-top:1px solid var(--line)}
@@ -129,6 +139,31 @@ h2{font-family:Arial Black,Arial,sans-serif;letter-spacing:.15em;text-transform:
 .faq a{color:var(--accent);text-decoration:underline}
 footer{padding:44px 0;border-top:1px solid var(--line);text-align:center;color:var(--muted)}
 footer .logo{margin-bottom:12px}
+
+/* Otimização celular — 23/12/2026 */
+@media (max-width:760px){
+  .wrap{padding:0 16px}
+  header{flex-wrap:wrap;justify-content:center;text-align:center;padding:16px 0}
+  nav{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center}
+  nav a{margin-left:0;padding:10px 4px;font-size:.8rem}
+  .hero{padding:34px 0 38px;gap:26px}
+  .hero h1{font-size:clamp(2.9rem,16vw,4.4rem)}
+  .hero p{font-size:1.02rem}
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .cta{display:block;text-align:center;padding:17px 20px;font-size:.92rem}
+  .hero-media img{width:100%;height:auto}
+  section{padding:44px 0}
+  .grid{grid-template-columns:1fr 1fr;gap:12px}
+  .card .body{padding:13px}
+  .card h3{font-size:.92rem}
+  .card a.btn{display:block;text-align:center;padding:13px 10px}
+  .pillars{grid-template-columns:1fr;gap:12px}
+  footer{padding:36px 0 44px}
+}
+@media (max-width:420px){
+  .grid{grid-template-columns:1fr}
+  .card img{aspect-ratio:4/3}
+}
 </style>
 </head>
 <body>
@@ -139,12 +174,34 @@ footer .logo{margin-bottom:12px}
 </header>
 
 <div class="hero">
-  <div class="kicker">Separado para Deus</div>
-  <h1>KADOSH</h1>
-  <p>Do hebraico: santo. Uma marca cristã autoral que une fé, identidade e moda — estampas conceituais com profundidade bíblica e força visual, não frases reproduzidas em tecido.</p>
-  <a class="cta" href="https://kadosh-store2027.lojaintegrada.com.br">Ver a coleção</a>
-  <a class="cta ghost" href="https://instagram.com/kadoshstore2027">@kadoshstore2027</a>
+  <div class="hero-copy">
+    <div class="kicker">Separado para Deus</div>
+    <h1>KADOSH</h1>
+    <p>Do hebraico: santo. Uma marca cristã autoral que une fé, identidade e moda — estampas conceituais com profundidade bíblica e força visual, não frases reproduzidas em tecido.</p>
+    <div class="hero-actions">
+      <a class="cta" href="#colecao">Ver a coleção</a>
+      <a class="cta ghost" href="#manifesto">Conhecer o manifesto</a>
+    </div>
+    <p class="hero-note">Escolha a peça aqui. A compra é finalizada na loja oficial.</p>
+  </div>
+  <figure class="hero-media">
+    <img src="https://cdn.awsli.com.br/600x600/2845/2845582/produto/363355622/04-extra-bmx4b0vxyj.jpg" alt="Camiseta Gospel EXTRA! da Kadosh Store" width="600" height="600" fetchpriority="high" decoding="async">
+    <figcaption>Peça em destaque · R$ 82,50</figcaption>
+  </figure>
 </div>
+
+<section id="colecao">
+  <h2>Coleção</h2>
+  <p class="lead">Primeiras peças da marca. Compra segura na loja oficial.</p>
+  <div class="grid">
+    <div class="card"><img src="https://cdn.awsli.com.br/600x600/2845/2845582/produto/363355622/04-extra-bmx4b0vxyj.jpg" alt="Camiseta Gospel EXTRA!" width="600" height="600" loading="lazy" decoding="async"><div class="body"><div class="cat">Confundindo o Diabo</div><h3>Camiseta Gospel "EXTRA!"</h3><div class="price">R$ 82,50</div><a class="btn" href="https://kadosh-store2027.lojaintegrada.com.br">Comprar na loja</a></div></div>
+    <div class="card"><img src="https://cdn.awsli.com.br/600x600/2845/2845582/produto/363214109/o-p-o-que-amassou-o-diabo-y72ervtods.jpg" alt="Camiseta Jesus, o Pão que Amassou o Diabo" width="600" height="600" loading="lazy" decoding="async"><div class="body"><div class="cat">Confundindo o Diabo</div><h3>Jesus — O Pão que Amassou o Diabo</h3><div class="price">R$ 82,50</div><a class="btn" href="https://kadosh-store2027.lojaintegrada.com.br">Comprar na loja</a></div></div>
+    <div class="card"><img src="https://cdn.awsli.com.br/600x600/2845/2845582/produto/363094822/26-davi-e-golias-t3i0jd7elo.jpg" alt="Camiseta Invicto, Davi e Golias" width="600" height="600" loading="lazy" decoding="async"><div class="body"><div class="cat">Guerreiros da Fé</div><h3>Invicto — Davi e Golias</h3><div class="price">R$ 82,50</div><a class="btn" href="https://kadosh-store2027.lojaintegrada.com.br">Comprar na loja</a></div></div>
+    <div class="card"><img src="https://cdn.awsli.com.br/600x600/2845/2845582/produto/362979870/03-le-o-da-tribo-de-judah-iwuf48d2aw.jpg" alt="Camiseta Feminina Leão da Tribo de Judá" width="600" height="600" loading="lazy" decoding="async"><div class="body"><div class="cat">Camisetas Proféticas</div><h3>Leão da Tribo de Judá — Apocalipse 5:5</h3><div class="price">R$ 82,50</div><a class="btn" href="https://kadosh-store2027.lojaintegrada.com.br">Comprar na loja</a></div></div>
+    <div class="card"><img src="https://cdn.awsli.com.br/600x600/2845/2845582/produto/362972648/02-ele-vive-zlny8k62e7.jpg" alt="Camiseta Ele Vive" width="600" height="600" loading="lazy" decoding="async"><div class="body"><div class="cat">Camisetas Proféticas</div><h3>Ele Vive — Leão da Tribo de Judá</h3><div class="price">R$ 82,50</div><a class="btn" href="https://kadosh-store2027.lojaintegrada.com.br">Comprar na loja</a></div></div>
+    <div class="card"><img src="https://cdn.awsli.com.br/600x600/2845/2845582/produto/361183279/01-maranata-bu6udz1ewp.jpg" alt="Camiseta Maranata" width="600" height="600" loading="lazy" decoding="async"><div class="body"><div class="cat">Camisetas Proféticas</div><h3>Maranata — É Chegada a Hora</h3><div class="price">R$ 82,50</div><a class="btn" href="https://kadosh-store2027.lojaintegrada.com.br">Comprar na loja</a></div></div>
+  </div>
+</section>
 
 <section id="manifesto">
   <h2>Manifesto</h2>
@@ -153,19 +210,6 @@ footer .logo{margin-bottom:12px}
     <div class="pillar"><h3>Fidelidade bíblica</h3><p>Respeito ao contexto das Escrituras, sem interpretação superficial.</p></div>
     <div class="pillar"><h3>Identidade visual</h3><p>Conceitos modernos, marcantes e autorais, com personalidade.</p></div>
     <div class="pillar"><h3>Expressão da fé</h3><p>Mensagens com significado, que representam os princípios cristãos.</p></div>
-  </div>
-</section>
-
-<section id="colecao">
-  <h2>Coleção</h2>
-  <p class="lead">Primeiras peças da marca. Compra segura na loja oficial.</p>
-  <div class="grid">
-    <div class="card"><img src="https://cdn.awsli.com.br/600x600/2845/2845582/produto/363355622/04-extra-bmx4b0vxyj.jpg" alt="Camiseta Gospel EXTRA!"><div class="body"><div class="cat">Confundindo o Diabo</div><h3>Camiseta Gospel "EXTRA!"</h3><div class="price">R$ 82,50</div><a class="btn" href="https://kadosh-store2027.lojaintegrada.com.br">Comprar na loja</a></div></div>
-    <div class="card"><img src="https://cdn.awsli.com.br/600x600/2845/2845582/produto/363214109/o-p-o-que-amassou-o-diabo-y72ervtods.jpg" alt="Camiseta Jesus, o Pão que Amassou o Diabo"><div class="body"><div class="cat">Confundindo o Diabo</div><h3>Jesus — O Pão que Amassou o Diabo</h3><div class="price">R$ 82,50</div><a class="btn" href="https://kadosh-store2027.lojaintegrada.com.br">Comprar na loja</a></div></div>
-    <div class="card"><img src="https://cdn.awsli.com.br/600x600/2845/2845582/produto/363094822/26-davi-e-golias-t3i0jd7elo.jpg" alt="Camiseta Invicto, Davi e Golias"><div class="body"><div class="cat">Guerreiros da Fé</div><h3>Invicto — Davi e Golias</h3><div class="price">R$ 82,50</div><a class="btn" href="https://kadosh-store2027.lojaintegrada.com.br">Comprar na loja</a></div></div>
-    <div class="card"><img src="https://cdn.awsli.com.br/600x600/2845/2845582/produto/362979870/03-le-o-da-tribo-de-judah-iwuf48d2aw.jpg" alt="Camiseta Feminina Leão da Tribo de Judá"><div class="body"><div class="cat">Camisetas Proféticas</div><h3>Leão da Tribo de Judá — Apocalipse 5:5</h3><div class="price">R$ 82,50</div><a class="btn" href="https://kadosh-store2027.lojaintegrada.com.br">Comprar na loja</a></div></div>
-    <div class="card"><img src="https://cdn.awsli.com.br/600x600/2845/2845582/produto/362972648/02-ele-vive-zlny8k62e7.jpg" alt="Camiseta Ele Vive"><div class="body"><div class="cat">Camisetas Proféticas</div><h3>Ele Vive — Leão da Tribo de Judá</h3><div class="price">R$ 82,50</div><a class="btn" href="https://kadosh-store2027.lojaintegrada.com.br">Comprar na loja</a></div></div>
-    <div class="card"><img src="https://cdn.awsli.com.br/600x600/2845/2845582/produto/361183279/01-maranata-bu6udz1ewp.jpg" alt="Camiseta Maranata"><div class="body"><div class="cat">Camisetas Proféticas</div><h3>Maranata — É Chegada a Hora</h3><div class="price">R$ 82,50</div><a class="btn" href="https://kadosh-store2027.lojaintegrada.com.br">Comprar na loja</a></div></div>
   </div>
 </section>
 
